@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VinShik • Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f7f8fb;
+            --panel: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --line: #e5e7eb;
+            --brand: #0ea5e9;
+            --success: #16a34a;
+            --danger: #ef4444;
+            --accent: #8b5cf6;
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            width: 1403px;
+            height: 735px;
+            margin: auto;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 731px;
+            background: #fff;
+            border-right: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 20px 18px;
+            font-weight: 800;
+            font-size: 28px;
+        }
+
+        .logo .vin {
+            color: #06b6d4;
+        }
+
+        .logo .shik {
+            color: #111827;
+        }
+
+        /* Grey sidebar text + icons; active is teal */
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+            flex: 1;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: .2px;
+            transition: .2s;
+        }
+
+        .nav a .icon {
+            width: 22px;
+            height: 22px;
+            display: grid;
+            place-items: center;
+        }
+
+        .nav a .icon i {
+            color: #94a3b8;
+        }
+
+        .nav a:hover {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .nav a:hover .icon i {
+            color: #64748b;
+        }
+
+        .nav a.active {
+            background: #e0f2fe;
+            color: #0c4a6e;
+        }
+
+        .nav a.active .icon i {
+            color: var(--brand);
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--line);
+            background: #fff;
+            width: 1169.91px;
+            height: 81.02px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .topbar .spacer {
+            margin-right: auto;
+        }
+
+        .iconbtn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line);
+            background: #fff;
+            cursor: pointer;
+            transition: .2s;
+            position: relative;
+        }
+
+        .iconbtn:hover {
+            background: #f1f5f9;
+        }
+
+        .status-dot {
+            display: none;
+        }
+
+        .iconbtn[title="Mail"]::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: #22d3ee;
+            border-radius: 999px;
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            box-shadow: 0 0 0 3px #fff;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #fff;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Content */
+        .content {
+            padding: 28px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            margin: 0 0 4px 0;
+        }
+
+        .welcome p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+            width: 1116.28px;
+            height: 122.3px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            width: 264.82px;
+            height: 122.3px;
+            padding: 18px;
+            transition: transform .3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .custom-active .left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .custom-active .title {
+            font-weight: 500;
+            font-size: 14px;
+            color: #000000;
+        }
+
+        .custom-active .row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Circle that holds the curved arrow */
+        .custom-active .circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, .1);
+        }
+
+        .custom-active .circle svg {
+            display: block;
+            width: 18px;
+            height: 18px;
+        }
+
+        .custom-active .pct {
+            font-weight: 700;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .custom-active .value {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .bars {
+            height: 58px;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            padding-left: 8px;
+        }
+
+        .bar {
+            width: 7px;
+            border-radius: 6px;
+        }
+
+        /* Bar colors per card */
+        .card:nth-child(1) .bar {
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .card:nth-child(2) .bar {
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+        }
+
+        .card:nth-child(3) .bar {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+        }
+
+        .card:nth-child(4) .bar {
+            background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+
+        /* Bar heights */
+        .bars .bar:nth-child(1) {
+            height: 24px
+        }
+
+        .bars .bar:nth-child(2) {
+            height: 50px
+        }
+
+        .bars .bar:nth-child(3) {
+            height: 36px
+        }
+
+        .bars .bar:nth-child(4) {
+            height: 40px
+        }
+
+        .bars .bar:nth-child(5) {
+            height: 56px
+        }
+
+        .bars .bar:nth-child(6) {
+            height: 32px
+        }
+
+        .bars .bar:nth-child(7) {
+            height: 40px
+        }
+
+        /* Tinted circle backgrounds per card */
+        .cards .card:nth-child(1) .circle {
+            background: #e8f9ef;
+        }
+
+        .cards .card:nth-child(2) .circle {
+            background: #feecee;
+        }
+
+        .cards .card:nth-child(3) .circle {
+            background: #e8f9ef;
+        }
+
+        .cards .card:nth-child(4) .circle {
+            background: #f3e8ff;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 14px;
+            border-top: 1px solid var(--line);
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo"><span class="vin">Vin</span><span class="shik">Shik</span></div>
+        <nav class="nav" id="sideNav">
+            <a class="active" href="#"><span class="icon"><i class="fas fa-home"></i></span><span>Home</span></a>
+            <a href="#"><span class="icon"><i class="far fa-calendar"></i></span><span>Calendar</span></a>
+            <a href="#"><span class="icon"><i class="fas fa-map-marked-alt"></i></span><span>Map</span></a>
+            <a href="#"><span class="icon"><i class="fas fa-users"></i></span><span>Clients</span></a>
+            <a href="#"><span class="icon"><i class="fas fa-briefcase"></i></span><span>Jobs</span></a>
+            <a href="#"><span class="icon"><i class="fas fa-quote-right"></i></span><span>Quotes</span></a>
+            <a href="#"><span class="icon"><i class="fas fa-clipboard-list"></i></span><span>My Services</span></a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <header class="topbar">
+            <div class="spacer"></div>
+            <div class="iconbtn" title="Mail" aria-label="Mail"><i class="far fa-envelope"></i></div>
+            <div class="iconbtn" title="Settings" aria-label="Settings"><i class="fas fa-cog"></i></div>
+            <div class="status-dot" title="Online"></div>
+            <div class="avatar">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1361&q=80"
+                    alt="Profile">
+            </div>
+        </header>
+
+        <section class="content">
+            <div class="welcome">
+                <h1>Welcome back, Julie 👋</h1>
+                <p>Here's what you need to focus on today</p>
+            </div>
+
+            <div class="cards">
+                <!-- Card 1 -->
+                <article class="card custom-active">
+                    <div class="left">
+                        <div class="title">Active Jobs</div>
+                        <div class="row">
+                            <div class="circle"><svg viewBox="0 0 20 20"></svg></div>
+                            <div class="pct">+12.2%</div>
+                        </div>
+                        <div class="value">43.7k</div>
+                    </div>
+                    <div class="bars">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="card custom-active">
+                    <div class="left">
+                        <div class="title">Jobs In Progress</div>
+                        <div class="row">
+                            <div class="circle"><svg viewBox="0 0 20 20"></svg></div>
+                            <div class="pct">-31.1%</div>
+                        </div>
+                        <div class="value">92.3k</div>
+                    </div>
+                    <div class="bars">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="card custom-active">
+                    <div class="left">
+                        <div class="title">Finished Jobs</div>
+                        <div class="row">
+                            <div class="circle"><svg viewBox="0 0 20 20"></svg></div>
+                            <div class="pct">+3.3%</div>
+                        </div>
+                        <div class="value">66.3k</div>
+                    </div>
+                    <div class="bars">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="card custom-active">
+                    <div class="left">
+                        <div class="title">New Leads</div>
+                        <div class="row">
+                            <div class="circle"><svg viewBox="0 0 20 20"></svg></div>
+                            <div class="pct">+31.1%</div>
+                        </div>
+                        <div class="value">92.3k</div>
+                    </div>
+                    <div class="bars">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>VinShik Dashboard • © 2025 All rights reserved</p>
+        </footer>
+    </main>
+
+    <script>
+        const arrowPath = "M2,13 Q6,16 9,14 T16,8";
+        const cfg = [
+            { color: getComputedStyle(document.documentElement).getPropertyValue('--success').trim() || '#16a34a', flip: false },
+            { color: getComputedStyle(document.documentElement).getPropertyValue('--danger').trim() || '#ef4444', flip: true },
+            { color: '#22c55e', flip: false },
+            { color: '#8b5cf6', flip: false }
+        ];
+
+        document.querySelectorAll('.cards .card .circle svg').forEach((svg, i) => {
+            const { color, flip } = (cfg[i] || cfg[0]);
+            const mid = `m${i}`;
+
+            svg.innerHTML = `
+        <defs>
+          <marker id="${mid}" markerUnits="userSpaceOnUse"
+                  viewBox="0 0 8 8" refX="7" refY="4"
+                  markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="${color}"></path>
+          </marker>
+        </defs>
+        <path d="${arrowPath}"
+              fill="none"
+              stroke="${color}"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+              ${flip ? 'transform="scale(1,-1) translate(0,-20)"' : ''}
+              marker-end="url(#${mid})"></path>
+      `;
+        });
+    </script>
+</body>
+
+</html>
